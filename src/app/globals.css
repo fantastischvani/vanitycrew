@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* white */
+    --foreground: 0 0% 6%; /* near-black */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6%;
+    /* Vanity Crew purple palette */
+    --primary: 270 60% 52%;
+    --primary-start: 270 65% 58%;
+    --primary-end: 270 55% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 0%; /* black */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 270 65% 45%;
+    --accent-start: 270 70% 50%;
+    --accent-end: 270 60% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 92%;
+    --input: 0 0% 92%;
+    --ring: 270 60% 52%;
+    --chart-1: 270 65% 50%;
+    --chart-2: 300 60% 50%;
+    --chart-3: 240 60% 45%;
+    --chart-4: 210 60% 45%;
+    --chart-5: 330 65% 50%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 0 0% 6%; /* near-black background */
+    --foreground: 0 0% 98%; /* white text */
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 270 60% 62%;
+    --primary-start: 270 65% 66%;
+    --primary-end: 270 55% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 2%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 68%;
+    --accent: 270 65% 50%;
+    --accent-start: 270 70% 55%;
+    --accent-end: 270 60% 45%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 270 60% 62%;
+    --chart-1: 270 65% 60%;
+    --chart-2: 300 60% 50%;
+    --chart-3: 240 60% 45%;
+    --chart-4: 210 60% 45%;
+    --chart-5: 330 65% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes glow-blue {
+    0%, 100% {
+      text-shadow: 0 0 5px #1a333de5, 0 0 10px #1a333de5, 0 0 15px #1a333de5, 0 0 20px #1a333de5;
+      opacity: 1;
+    }
+    50% {
+      text-shadow: 0 0 2px #1a333de5, 0 0 5px #1a333de5, 0 0 8px #1a333de5, 0 0 12px #1a333de5;
+      opacity: 0.8;
+    }
+  }
+  
+  .animate-glow-blue {
+    animation: glow-blue 2s ease-in-out infinite;
+  }
+  
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+
+  /* Vanity Crew floating + glow animation for logo */
+  @keyframes float {
+    0% { transform: translate3d(0, 0, 0) rotateZ(0deg); }
+    25% { transform: translate3d(-14px, -18px, 0) rotateZ(-1deg); }
+    50% { transform: translate3d(0, -28px, 0) rotateZ(0deg); }
+    75% { transform: translate3d(12px, -12px, 0) rotateZ(1deg); }
+    100% { transform: translate3d(0, 0, 0) rotateZ(0deg); }
+  }
+
+  /* Floating motion: subtle multi-axis drift */
+  .floating-logo {
+    animation: float 8s ease-in-out infinite;
+    will-change: transform;
+    transform-origin: center;
+    backface-visibility: hidden;
+  }
+
+  /* Constant orange glow for the logo */
+  .glow-logo {
+    filter: drop-shadow(0 0 28px rgba(255,140,0,0.7));
+    -webkit-filter: drop-shadow(0 0 28px rgba(255,140,0,0.7));
+    will-change: filter;
+  }
+
+  /* Inline logo glow + hover styles */
+  .inline-logo {
+    display: inline-block;
+    vertical-align: middle;
+    width: 2.25rem; /* 36px */
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    transition: transform 250ms ease, filter 250ms ease;
+    animation: pulse-glow 3.2s ease-in-out infinite;
+    will-change: transform, filter;
+  }
+
+  .inline-logo:hover {
+    transform: translateY(-6px) scale(1.06);
+    filter: drop-shadow(0 0 20px rgba(107,33,168,0.6));
+    animation-duration: 1.6s;
+  }
+
+  .inline-logo:active {
+    transform: translateY(-2px) scale(0.99);
+    animation-duration: 2.4s;
+  }
+
+  /* Multi-layer flowy motion for more organic hovering */
+  .logo-orbit { display:inline-block; position:relative }
+  .logo-orbit .layerA, .logo-orbit .layerB { display:inline-block }
+  .logo-orbit .layerA { animation: float  var(--float-duration, 10s) cubic-bezier(.22,.9,.35,1) infinite; }
+  .logo-orbit .layerB { animation: float-alt var(--float-duration-alt, 13s) cubic-bezier(.2,.9,.3,1) infinite; }
+
+  @keyframes float-alt {
+    0% { transform: translate3d(0,0,0) rotateZ(0deg); }
+    20% { transform: translate3d(18px,-10px,0) rotateZ(-0.6deg); }
+    40% { transform: translate3d(32px,-4px,0) rotateZ(0.3deg); }
+    60% { transform: translate3d(18px,8px,0) rotateZ(-0.2deg); }
+    80% { transform: translate3d(-10px,12px,0) rotateZ(0.5deg); }
+    100% { transform: translate3d(0,0,0) rotateZ(0deg); }
+  }
+
+  /* Slight scale to feel more floaty */
+  .logo-img { transition: transform 300ms ease; }
+  .logo-orbit:hover .logo-img { transform: scale(1.02); }
+}
